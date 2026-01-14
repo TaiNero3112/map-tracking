@@ -1,0 +1,18 @@
+services:
+  app:
+    build:
+      context: .
+      dockerfile: Dockerfile
+      args:
+        - NEXT_PUBLIC_GOOGLE_MAPS_API_KEY=${NEXT_PUBLIC_GOOGLE_MAPS_API_KEY}
+        - NEXT_PUBLIC_PIN_LAT=${NEXT_PUBLIC_PIN_LAT}
+        - NEXT_PUBLIC_PIN_LONG=${NEXT_PUBLIC_PIN_LONG}
+    ports:
+      - "3000:3000"
+    environment:
+      - NEXT_PUBLIC_GOOGLE_MAPS_API_KEY=${NEXT_PUBLIC_GOOGLE_MAPS_API_KEY}
+      - NEXT_PUBLIC_PIN_LAT=${NEXT_PUBLIC_PIN_LAT}
+      - NEXT_PUBLIC_PIN_LONG=${NEXT_PUBLIC_PIN_LONG}
+    env_file:
+      - .env
+    restart: unless-stopped
